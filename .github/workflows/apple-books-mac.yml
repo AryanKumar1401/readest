@@ -45,11 +45,11 @@ jobs:
           NODE_OPTIONS: '--max-old-space-size=8192'
         run: >
           pnpm tauri build --target universal-apple-darwin --bundles app,dmg
-          --config '{"bundle":{"createUpdaterArtifacts":false}}'
+          --config '{"productName":"Folio","identifier":"com.aryankumar.folio","bundle":{"createUpdaterArtifacts":false}}'
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Readest-AppleBooks-macOS
+          name: Folio-macOS
           path: |
             target/universal-apple-darwin/release/bundle/dmg/*.dmg
             apps/readest-app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
