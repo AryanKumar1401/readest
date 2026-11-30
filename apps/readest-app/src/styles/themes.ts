@@ -148,6 +148,55 @@ export const customThemeToTheme = ({ name, label, colors }: CustomTheme): Theme 
 const _ = (stubKey: string) => stubKey;
 
 export const themes = [
+  // Apple Books-style reading themes
+  {
+    name: 'original',
+    label: _('Original'),
+    colors: {
+      light: generateLightPalette({ fg: '#000000', bg: '#ffffff', primary: '#007aff' }),
+      dark: generateDarkPalette({ fg: '#e5e5e7', bg: '#121212', primary: '#0a84ff' }),
+    },
+  },
+  {
+    name: 'quiet',
+    label: _('Quiet'),
+    colors: {
+      light: generateLightPalette({ fg: '#3a3a3c', bg: '#e6e6e8', primary: '#007aff' }),
+      dark: generateDarkPalette({ fg: '#c7c7cc', bg: '#4a4a4d', primary: '#0a84ff' }),
+    },
+  },
+  {
+    name: 'paper',
+    label: _('Paper'),
+    colors: {
+      light: generateLightPalette({ fg: '#1c1c1e', bg: '#f2f0eb', primary: '#007aff' }),
+      dark: generateDarkPalette({ fg: '#d9d6cf', bg: '#26251f', primary: '#0a84ff' }),
+    },
+  },
+  {
+    name: 'bold',
+    label: _('Bold'),
+    colors: {
+      light: generateLightPalette({ fg: '#000000', bg: '#ffffff', primary: '#007aff' }),
+      dark: generateDarkPalette({ fg: '#ffffff', bg: '#000000', primary: '#0a84ff' }),
+    },
+  },
+  {
+    name: 'calm',
+    label: _('Calm'),
+    colors: {
+      light: generateLightPalette({ fg: '#3b2f23', bg: '#f3e8d2', primary: '#a0662b' }),
+      dark: generateDarkPalette({ fg: '#e3d3b8', bg: '#332b22', primary: '#d39b5c' }),
+    },
+  },
+  {
+    name: 'focus',
+    label: _('Focus'),
+    colors: {
+      light: generateLightPalette({ fg: '#1d1b16', bg: '#fbf7ec', primary: '#c46b16' }),
+      dark: generateDarkPalette({ fg: '#e8dfc8', bg: '#1a1916', primary: '#f0a050' }),
+    },
+  },
   {
     name: 'default',
     label: _('Default'),
@@ -240,7 +289,7 @@ export const themes = [
 
 // The reader theme until one is picked: Contrast on e-ink devices.
 export const getDefaultThemeColor = () =>
-  typeof window !== 'undefined' && window.__READEST_IS_EINK ? 'contrast' : 'default';
+  typeof window !== 'undefined' && window.__READEST_IS_EINK ? 'contrast' : 'original';
 
 const themeBlock = (name: string, palette: Palette, scheme: ColorScheme): string => {
   const declarations = Object.entries(themeVariables(palette, scheme))

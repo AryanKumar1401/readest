@@ -245,7 +245,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
           // with the page chrome rendered later (the footer's tap strip) and
           // loses where they overlap (#7966).
           isDropdownOpen ? 'z-20' : 'z-10',
-          `shadow-xs eink:border-b eink:border-base-content transition-[opacity,margin-top] duration-300`,
+          `eink:border-b eink:border-base-content transition-[opacity,margin-top] duration-300`,
           trafficLightInHeader ? 'pl-20' : isSideBarVisible ? 'ps-4' : 'ps-4 sm:ps-1.5',
           appService?.hasRoundedWindow && 'rounded-window-top-right',
           !isSideBarVisible && appService?.hasRoundedWindow && 'rounded-window-top-left',
@@ -358,7 +358,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
           <div
             aria-hidden='true'
             className={clsx(
-              'line-clamp-1 text-center text-xs font-semibold',
+              'line-clamp-1 text-center text-[13px] font-medium opacity-60',
               !windowButtonVisible && 'max-w-[50%]',
             )}
           >

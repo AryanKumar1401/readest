@@ -122,7 +122,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
     readingProgressStyle === 'fraction'
       ? isVertical
         ? '{current} · {total}'
-        : '{current} / {total}'
+        : '{current} of {total}'
       : '{percent}%';
 
   const lang = localStorage?.getItem('i18nextLng') || '';
@@ -158,7 +158,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
         })
       : null;
   const progressInfo = referenceInfo
-    ? `${referenceInfo.current}${isVertical ? ' · ' : ' / '}${referenceInfo.total}`
+    ? `${referenceInfo.current}${isVertical ? ' · ' : ' of '}${referenceInfo.total}`
     : template === '{percent}%'
       ? formatProgressPercent(
           bookData?.isFixedLayout ? undefined : progress?.fraction,
@@ -357,7 +357,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
       role='presentation'
       className={clsx(
         'progressinfo pointer-events-none absolute bottom-0 z-10 flex items-center justify-between font-sans',
-        isEink ? 'font-normal' : 'font-extralight',
+        isEink ? 'font-normal' : 'font-normal opacity-60',
         // The blend keeps the info legible over an unthemed fixed-layout page,
         // but it composites the whole container as a group -- with the pills on
         // it differences a white pill against the white page and paints it pure

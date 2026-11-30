@@ -1,0 +1,56 @@
+name: Build macOS app (Apple Books style)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [apple-books-reader]
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/readest-app/src-tauri
+
+      - name: install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: copy vendor assets
+        run: pnpm --filter @readest/readest-app setup-vendors
+
+      - name: create .env.local
+        run: echo "NEXT_PUBLIC_APP_PLATFORM=tauri" > apps/readest-app/.env.local
+
+      - name: build app (universal, ad-hoc signed)
+        working-directory: apps/readest-app
+        env:
+          APPLE_SIGNING_IDENTITY: '-'
+          NODE_OPTIONS: '--max-old-space-size=8192'
+        run: >
+          pnpm tauri build --target universal-apple-darwin --bundles app,dmg
+          --config '{"bundle":{"createUpdaterArtifacts":false}}'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Readest-AppleBooks-macOS
+          path: |
+            target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            apps/readest-app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
