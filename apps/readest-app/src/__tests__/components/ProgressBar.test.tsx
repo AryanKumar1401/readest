@@ -233,7 +233,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('3 / 5');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('3 of 5');
   });
 
   it('advances exactly one page per turn once chapters are measured', () => {
@@ -245,7 +245,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('6 / 12');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('6 of 12');
   });
 
   it('estimates whole screens from bytes before any chapter is measured', () => {
@@ -256,7 +256,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('5 / 6');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('5 of 6');
   });
 
   it('keeps chunked chapters smooth via the byte-domain fraction', () => {
@@ -270,7 +270,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('504 / 1004');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('504 of 1004');
   });
 
   it('reads total / total on the last screen when the book ends with a non-linear item (#7453)', () => {
@@ -282,7 +282,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('4 / 4');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('4 of 4');
   });
 
   it('reads total / total on the last screen when a short last chapter shares it', () => {
@@ -298,7 +298,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('5 / 5');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('5 of 5');
   });
 
   it('falls back to the book-level pair in scrolled mode', () => {
@@ -307,7 +307,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('3 / 5');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('3 of 5');
   });
 
   it('keeps real page pairs for fixed-layout books', () => {
@@ -316,7 +316,7 @@ describe('ProgressBar — calibrated page pair', () => {
 
     const { container } = renderProgressBar();
 
-    expect(container.querySelector('.progress-info-label')?.textContent).toBe('3 / 5');
+    expect(container.querySelector('.progress-info-label')?.textContent).toBe('3 of 5');
   });
 });
 
@@ -336,7 +336,7 @@ describe('ProgressBar — a page a native turn previews', () => {
     const { container, rerender } = renderProgressBar();
     const label = () => container.querySelector('.progress-info-label')?.textContent;
     const info = () => container.querySelector('.progressinfo')?.getAttribute('aria-label');
-    expect(label()).toBe('4 / 10');
+    expect(label()).toBe('4 of 10');
     expect(info()).toContain('On 3 of 4 page');
     expect(info()).toContain('2 pages left in chapter');
 
@@ -349,7 +349,7 @@ describe('ProgressBar — a page a native turn previews', () => {
         gridInsets={{ top: 0, right: 0, bottom: 0, left: 0 }}
       />,
     );
-    expect(label()).toBe('3 / 10');
+    expect(label()).toBe('3 of 10');
     expect(info()).toContain('On 2 of 4 page');
     expect(info()).toContain('3 pages left in chapter');
   });

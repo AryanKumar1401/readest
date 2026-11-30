@@ -78,7 +78,7 @@ beforeEach(() => {
     settings: {
       ...DEFAULT_SYSTEM_SETTINGS,
       globalViewSettings: { ...defaultViewSettings },
-      autoCheckUpdates: false,
+      autoCheckUpdates: true,
       updateChannel: 'nightly',
       telemetryEnabled: false,
       gamepadEnabled: false,
@@ -95,15 +95,15 @@ describe('Behavior update settings reset', () => {
   it('restores the update defaults in the controls and persisted settings', async () => {
     const registerReset = vi.fn<(reset: () => void) => void>();
     const panel = render(<ControlPanel bookKey='' onRegisterReset={registerReset} />);
-    expect(autoCheckSwitch().checked).toBe(false);
+    expect(autoCheckSwitch().checked).toBe(true);
     expect(nightlySwitch().checked).toBe(true);
 
     await act(async () => registerReset.mock.calls[0]![0]());
 
-    expect.soft(autoCheckSwitch().checked).toBe(true);
+    expect.soft(autoCheckSwitch().checked).toBe(false);
     expect.soft(nightlySwitch().checked).toBe(false);
     expect.soft(savedSettings()).toMatchObject({
-      autoCheckUpdates: true,
+      autoCheckUpdates: false,
       updateChannel: 'stable',
       telemetryEnabled: false,
       gamepadEnabled: false,
@@ -112,14 +112,14 @@ describe('Behavior update settings reset', () => {
     panel.unmount();
     useSettingsStore.setState({ settings: savedSettings() });
     render(<ControlPanel bookKey='' onRegisterReset={() => {}} />);
-    expect(autoCheckSwitch().checked).toBe(true);
+    expect(autoCheckSwitch().checked).toBe(false);
     expect(nightlySwitch().checked).toBe(false);
   });
 
   it('resets preferences changed after the reset callback was registered', async () => {
     useSettingsStore.getState().setSettings({
       ...useSettingsStore.getState().settings,
-      autoCheckUpdates: true,
+      autoCheckUpdates: false,
       updateChannel: 'stable',
     });
     const registerReset = vi.fn<(reset: () => void) => void>();
@@ -129,15 +129,15 @@ describe('Behavior update settings reset', () => {
       fireEvent.click(autoCheckSwitch());
       fireEvent.click(nightlySwitch());
     });
-    expect(autoCheckSwitch().checked).toBe(false);
+    expect(autoCheckSwitch().checked).toBe(true);
     expect(nightlySwitch().checked).toBe(true);
 
     await act(async () => registerReset.mock.calls[0]![0]());
     await act(async () => registerReset.mock.calls[0]![0]());
 
-    expect(autoCheckSwitch().checked).toBe(true);
+    expect(autoCheckSwitch().checked).toBe(false);
     expect(nightlySwitch().checked).toBe(false);
-    expect(savedSettings()).toMatchObject({ autoCheckUpdates: true, updateChannel: 'stable' });
+    expect(savedSettings()).toMatchObject({ autoCheckUpdates: false, updateChannel: 'stable' });
   });
 
   it('leaves update preferences alone when the app has no updater', async () => {
@@ -148,19 +148,19 @@ describe('Behavior update settings reset', () => {
 
     await act(async () => registerReset.mock.calls[0]![0]());
 
-    expect(savedSettings()).toMatchObject({ autoCheckUpdates: false, updateChannel: 'nightly' });
+    expect(savedSettings()).toMatchObject({ autoCheckUpdates: true, updateChannel: 'nightly' });
   });
 });
 
 describe('Behavior animation reset', () => {
   it.each([
-    'slide',
+    'push',
     'curl',
-  ] as const)('restores the push animation style from %s', async (style) => {
+  ] as const)('restores the slide animation style from %s', async (style) => {
     useSettingsStore.setState({
       settings: {
         ...useSettingsStore.getState().settings,
-        globalViewSettings: { ...defaultViewSettings, animated: true, pageTurnStyle: style },
+        globalViewSettings: { ...defaultViewSettings, animated: false, pageTurnStyle: style },
       },
     });
     const registerReset = vi.fn<(reset: () => void) => void>();
@@ -171,10 +171,10 @@ describe('Behavior animation reset', () => {
 
     await act(async () => registerReset.mock.calls[0]![0]());
 
-    expect(styleSelect().value).toBe('push');
+    expect(styleSelect().value).toBe('slide');
     expect(savedSettings().globalViewSettings).toMatchObject({
-      animated: false,
-      pageTurnStyle: 'push',
+      animated: true,
+      pageTurnStyle: 'slide',
     });
   });
 });
